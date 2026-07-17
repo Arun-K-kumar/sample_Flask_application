@@ -1,0 +1,39 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flask App</title>
+</head>
+<body>
+    <h1>Welcome to the Flask App</h1>
+    <p>This is a simple Flask application.</p>
+    <form id="predictForm">
+    <input type="number" id="name">
+    <button type="submit">Predict</button>
+    <p id="result"></p>
+</form>
+</body>
+<script>
+    document.getElementById("predictForm").addEventListener("submit", async (e) => {
+    e.preventDefault();   // <-- Stops normal form submission
+
+    const name = document.getElementById("name").value;
+
+    const response = await fetch("/submit", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+            name: name
+        })
+    });
+
+    const result = await response.json();
+    document.getElementById("result").innerText = "Prediction: " + result["prediction"];
+    console.log(result["prediction"]);
+});
+</script>
+</html>
+    </script>
+</html>
